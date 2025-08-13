@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather App</title>
+    <link rel="stylesheet" href="weather.css">
+</head>
+<body>
+    <h1>Weather App</h1>
+    <input type="text" id="city" placeholder="Enter city name">
+    <button id="getWeather">Get Weather</button>
+    <div id="result"></div>
+
+    <script>
+        const apiKey = "9eb273cc42e0f89be98497ee146df9e1";
+    
+        document.getElementById("getWeather").addEventListener("click", function() {
+            const city = document.getElementById("city").value;
+    
+            if (city === "") {
+                document.getElementById("result").innerText = "Please enter a city name";
+                return;
+            }
+    
+            const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
+    
+            fetch(url)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.cod === 200) {
+                        document.getElementById("result").innerHTML = `
+                            <h2>${data.name}, ${data.sys.country}</h2>
+                            <p>🌡 Temperature: ${data.main.temp}°C</p>
+                            <p>☁ Weather: ${data.weather[0].description}</p>
+                            <p>💧 Humidity: ${data.main.humidity}%</p>
+                            <p>💨 Wind Speed: ${data.wind.speed} m/s</p>
+                        `;
+                    } else {
+                        document.getElementById("result").innerText = "City not found!";
+                    }
+                })
+                .catch(error => {
+                    document.getElementById("result").innerText = "Error fetching data.";
+                    console.error(error);
+                });
+        });
+    </script>
+    
+</body>
+</html>
